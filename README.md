@@ -224,4 +224,5 @@ A vitrine pública (landing, funcionalidades, sobre, login e página de download
 - [`docs/database.md`](docs/database.md) — armazenamento local, schema Supabase, RLS e plano de integração.
 - [`docs/features.md`](docs/features.md) — funcionalidades implementadas, matriz Free × Premium e pendências.
 #   V y t r o n  
+ #   V y t r o n  
  
