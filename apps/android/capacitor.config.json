@@ -1,0 +1,15 @@
+{
+  "appId": "com.vytrons.app",
+  "appName": "VYTRON",
+  "webDir": "../web/dist",
+  "backgroundColor": "#090B0A",
+  "android": {
+    "backgroundColor": "#090B0A",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

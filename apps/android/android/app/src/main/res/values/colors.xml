@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cores de marca do VYTRON (sobrescrevem os padrões da biblioteca). -->
+    <color name="colorPrimary">#A3FF3F</color>
+    <color name="colorPrimaryDark">#090B0A</color>
+    <color name="colorAccent">#A3FF3F</color>
+</resources>

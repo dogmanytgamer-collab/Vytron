@@ -1,0 +1,23 @@
+{
+  "name": "vytrons",
+  "private": true,
+  "version": "1.0.0",
+  "description": "VYTRON — plataforma fitness e disciplina (Web/PWA, Windows, Linux, Android)",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @vytrons/web",
+    "build": "npm run build -w @vytrons/web",
+    "preview": "npm run preview -w @vytrons/web",
+    "typecheck": "npm run typecheck -w @vytrons/web",
+    "test": "npm run test -w @vytrons/web",
+    "desktop:start": "npm --prefix apps/desktop start",
+    "desktop:dist": "npm --prefix apps/desktop run dist",
+    "desktop:dist:linux": "npm --prefix apps/desktop run dist:linux",
+    "sync:downloads": "node scripts/sync-downloads.mjs",
+    "android:sync": "npm --prefix apps/android run sync && node -e \"require('node:fs').rmSync('apps/android/android/app/src/main/assets/public/downloads',{recursive:true,force:true})\"",
+    "android:open": "npm --prefix apps/android run open",
+    "android:apk": "cd apps/android/android && gradlew.bat assembleDebug"
+  }
+}

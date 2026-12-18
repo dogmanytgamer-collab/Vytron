@@ -1,0 +1,31 @@
+node_modules/
+dist/
+release/
+*.log
+.env
+.env.local
+.DS_Store
+*.tsbuildinfo
+
+# Android (Capacitor) — artefatos gerados
+apps/android/android/.gradle/
+apps/android/android/build/
+apps/android/android/app/build/
+apps/android/android/local.properties
+apps/android/android/.idea/
+apps/android/android/app/release/
+apps/android/android/app/debug/
+*.jks
+*.keystore
+
+# Electron — resultado local dos testes de fumaça
+apps/desktop/smoke-*.json
+
+# Downloads gerados (recriados por scripts/sync-downloads.mjs nos hooks predev/prebuild/pretypecheck)
+apps/web/public/downloads/
+apps/web/src/lib/downloads.generated.ts
+dist-artifacts/
+VYTRON-*.zip
+
+# Cópia do build web para dentro do projeto Android (gerada por android:sync)
+apps/android/android/app/src/main/assets/public/

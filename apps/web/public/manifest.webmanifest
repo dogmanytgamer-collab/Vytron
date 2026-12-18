@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "VYTRON — Discipline. Evolve. Dominate.",
+  "short_name": "VYTRON",
+  "description": "Organize treinos de musculação, cardio e casa, registre sessões e acompanhe disciplina, histórico e estatísticas em um só app.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#070908",
+  "theme_color": "#070908",
+  "categories": ["health", "fitness", "lifestyle", "sports"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Início", "short_name": "Início", "url": "./#/app", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Meus treinos", "short_name": "Treinos", "url": "./#/app/treinos", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Disciplina", "short_name": "Disciplina", "url": "./#/app/disciplina", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Baixar o app", "short_name": "Baixar", "url": "./#/baixar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,113 @@
+name: Build installers (Windows, Linux, Android)
+
+# Gera os binários reais do VYTRON em runners oficiais e publica como artefatos do workflow.
+# Use quando não houver máquina Windows/Linux com JDK 21 + Android SDK por perto.
+#
+# Depois de baixar os artefatos, rode na raiz do projeto:
+#   node scripts/sync-downloads.mjs && npm run build
+# para publicá-los na página /baixar do site.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm --prefix apps/desktop install
+      - run: npm run desktop:dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vytrons-windows
+          path: apps/desktop/release/VYTRON-Setup-*.exe
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm --prefix apps/desktop install
+      - run: npm run desktop:dist:linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vytrons-linux
+          path: |
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.deb
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm --prefix apps/android install
+      - run: npm run android:sync
+      # O APK não deve carregar instaladores de outras plataformas dentro de si.
+      - run: rm -rf apps/android/android/app/src/main/assets/public/downloads
+      - name: Build debug APK
+        working-directory: apps/android/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vytrons-android
+          path: apps/android/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  # Publica os artefatos em apps/web/public/downloads e gera o manifesto com SHA-256.
+  publish-manifest:
+    needs: [windows, linux, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: vytrons-windows
+          path: apps/desktop/release
+      - uses: actions/download-artifact@v4
+        with:
+          name: vytrons-linux
+          path: apps/desktop/release
+      - uses: actions/download-artifact@v4
+        with:
+          name: vytrons-android
+          path: apps/android/android/app/build/outputs/apk/debug
+      - run: node scripts/sync-downloads.mjs
+      - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vytrons-site-with-downloads
+          path: apps/web/dist
+          if-no-files-found: error
